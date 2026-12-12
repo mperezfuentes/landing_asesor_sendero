@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asesor · Parque del Sendero</title>
+<meta name="description" content="Contacto directo con tu asesor de Parque del Sendero. WhatsApp, llamada y cotización.">
+<meta name="theme-color" content="#0b3b2d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Asesor · Parque del Sendero">
+<meta property="og:description" content="Escríbeme por WhatsApp o cotiza sepulturas, funerarios y cremación.">
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --ink: #0f1f1a;
+    --muted: #5b6b64;
+    --line: #d7e3dc;
+    --brand: #0b3b2d;
+    --brand-2: #147a5a;
+    --accent: #c9a227;
+    --wa: #128c7e;
+    --ok: #166534;
+    --shadow: 0 10px 30px rgba(11, 59, 45, .08);
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #d9efe6 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    width: min(440px, 100%);
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: .04em;
+    color: var(--brand); text-transform: uppercase;
+  }
+  .brand i {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    display: grid; place-items: center; color: #fff; font-style: normal; font-size: 12px;
+  }
+  .icon-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--brand);
+    border-radius: 12px; width: 40px; height: 40px; display: grid; place-items: center;
+    cursor: pointer; font-size: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .hero {
+    background: linear-gradient(160deg, #0b3b2d 0%, #147a5a 70%, #1a9b70 100%);
+    color: #fff;
+    padding: 22px 18px 18px;
+    position: relative;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 18px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,.08));
+  }
+  .avatar-row { display: flex; gap: 14px; align-items: center; }
+  .avatar {
+    width: 78px; height: 78px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.45);
+    background: #0a2f24 center/cover no-repeat;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 26px; color: #fff;
+    flex: 0 0 auto;
+  }
+  .name { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 800; }
+  .role { margin: 4px 0 0; font-size: 13px; opacity: .92; font-weight: 600; }
+  .place { margin: 8px 0 0; font-size: 12px; opacity: .85; }
+  .pitch {
+    margin: 14px 0 0;
+    font-size: 13px; line-height: 1.45;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .body { padding: 16px; }
+  .cta-main {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #16a34a, #0f766e);
+    color: #fff; font-weight: 800; font-size: 15px;
+    border-radius: 16px; padding: 15px 16px;
+    box-shadow: 0 10px 22px rgba(16, 124, 110, .28);
+  }
+  .cta-main:active { transform: translateY(1px); }
+  .row2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: 10px;
+  }
+  .btn-sec {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--line); background: #fff;
+    border-radius: 14px; padding: 12px 10px;
+    font-size: 13px; font-weight: 700; color: var(--brand); cursor: pointer;
+  }
+  .section-title {
+    margin: 18px 0 10px;
+    font-size: 12px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .products { display: grid; gap: 8px; }
+  .prod {
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--line); background: #fbfcfb;
+    border-radius: 16px; padding: 12px;
+    cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .prod:hover { border-color: #9bcbb8; background: #f3faf6; }
+  .prod .ico {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: #e8f5ef; color: var(--brand);
+    display: grid; place-items: center; font-size: 18px; flex: 0 0 auto;
+  }
+  .prod .txt { flex: 1; min-width: 0; }
+  .prod .txt strong { display: block; font-size: 14px; }
+  .prod .txt span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .prod .go { color: var(--brand-2); font-weight: 800; font-size: 16px; }
+  .links { display: grid; gap: 8px; margin-top: 4px; }
+  .link-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; border-radius: 14px;
+    border: 1px solid var(--line); background: #fff;
+    font-size: 13px; font-weight: 600;
+  }
+  .link-row .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--brand-2);
+  }
+  .foot {
+    margin-top: 16px; text-align: center;
+    font-size: 11px; color: var(--muted); line-height: 1.5;
+  }
+  .foot a { color: var(--brand); font-weight: 700; }
+  /* QR modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(8, 20, 16, .72);
+    display: none; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    width: min(360px, 100%);
+    background: #fff; border-radius: 22px; padding: 18px;
+    text-align: center;
+  }
+  .modal-card h2 { margin: 0 0 4px; font-size: 16px; }
+  .modal-card p { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+  #qrBox {
+    width: 220px; height: 220px; margin: 0 auto 12px;
+    border-radius: 16px; border: 1px solid var(--line);
+    display: grid; place-items: center; background: #fff;
+  }
+  #qrBox img, #qrBox canvas { width: 200px; height: 200px; }
+  .modal-actions { display: grid; gap: 8px; }
+  .modal-actions button, .modal-actions a {
+    border: none; border-radius: 12px; padding: 12px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-dark { background: var(--brand); color: #fff; }
+  .btn-ghost { background: #eef4f0; color: var(--brand); }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: #0f1f1a; color: #fff; padding: 10px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; display: none; z-index: 60;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i>🌿</i><span>Parque del Sendero</span></div>
+    <button class="icon-btn" id="btnShare" type="button" title="Compartir">↗</button>
+  </div>
+
+  <div class="card">
+    <div class="hero">
+      <div class="avatar-row">
+        <div class="avatar" id="avatar" aria-hidden="true">AS</div>
+        <div>
+          <h1 class="name" id="nombre">Nombre del Asesor</h1>
+          <p class="role" id="cargo">Asesor comercial</p>
+          <p class="place" id="zona">📍 Parque del Sendero</p>
+        </div>
+      </div>
+      <p class="pitch" id="frase">Te acompaño a cotizar sepulturas, servicios funerarios y cremación. Escríbeme y te oriento con claridad.</p>
+    </div>
+
+    <div class="body">
+      <button class="cta-main" id="btnWa" type="button">💬 Escribir por WhatsApp</button>
+      <div class="row2">
+        <button class="btn-sec" id="btnCall" type="button">📞 Llamar</button>
+        <button class="btn-sec" id="btnSave" type="button">👤 Guardar contacto</button>
+      </div>
+
+      <div class="section-title">¿Qué necesitas?</div>
+      <div class="products" id="productos"></div>
+
+      <div class="section-title">Más contacto</div>
+      <div class="links">
+        <a class="link-row" id="btnMail" href="#"><span class="dot"></span><span id="mailTxt">Correo</span></a>
+        <button class="link-row" id="btnQr" type="button" style="width:100%;text-align:left;cursor:pointer;font:inherit">
+          <span class="dot"></span><span>Mostrar mi código QR</span>
+        </button>
+      </div>
+
+      <div class="foot">
+        Página de contacto del asesor · <span id="urlTxt">tu-enlace</span><br>
+        <a href="#" id="btnReport">¿Sospechas uso indebido? Avisar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="Código QR">
+  <div class="modal-card">
+    <h2 id="qrNombre">Asesor</h2>
+    <p>Apunta la cámara del teléfono al código. Con el brillo alto se lee mejor.</p>
+    <div id="qrBox">Generando QR…</div>
+    <div class="modal-actions">
+      <button class="btn-dark" type="button" id="btnCopy">Copiar enlace</button>
+      <button class="btn-ghost" type="button" id="btnCloseQr">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   CONFIGURACIÓN DEL ASESOR — edita solo este bloque
+   ═══════════════════════════════════════════════════════════ */
+const ASESOR = {
+  nombre: "María Pérez",
+  cargo: "Asesora comercial · Parque del Sendero",
+  zona: "Parque del Sendero",
+  frase: "Te ayudo a cotizar con claridad: sepulturas, funerarios y cremación. Escríbeme y coordinamos.",
+  telefono: "56912345678",          // solo números, con 56
+  email: "asesor@parquedelsendero.cl",
+  foto: "",                         // URL de foto (opcional). Si vacío, usa iniciales
+  // Enlaces de productos / cotizador (ajusta a tus URLs reales)
+  productos: [
+    {
+      id: "sep",
+      icono: "🪦",
+      titulo: "Sepulturas",
+      sub: "NI / NF · cotización guiada",
+      // Si es WhatsApp, deja tipo: "wa" y mensaje
+      tipo: "wa",
+      mensaje: "Hola María, quiero cotizar una sepultura."
+    },
+    {
+      id: "fun",
+      icono: "🕯️",
+      titulo: "Servicios funerarios",
+      sub: "Planes y acompañamiento",
+      tipo: "wa",
+      mensaje: "Hola María, necesito información de servicios funerarios."
+    },
+    {
+      id: "cre",
+      icono: "⚱️",
+      titulo: "Cremación",
+      sub: "Opciones y valores",
+      tipo: "wa",
+      mensaje: "Hola María, quiero cotizar cremación."
+    },
+    {
+      id: "cot",
+      icono: "📋",
+      titulo: "Cotizador integral",
+      sub: "Abrir herramienta de cotización",
+      tipo: "url",
+      url: "" // pega aquí el link del cotizador si lo tienes público
+    }
+  ],
+  mensajeWaDefault: "Hola, te contacto desde tu página de Parque del Sendero."
+};
+
+/* ── render ── */
+function initials(n) {
+  return String(n || "AS").trim().split(/\s+/).slice(0, 2).map(p => p[0] || "").join("").toUpperCase() || "AS";
+}
+function waLink(phone, text) {
+  const p = String(phone || "").replace(/\D/g, "");
+  return "https://wa.me/" + p + (text ? ("?text=" + encodeURIComponent(text)) : "");
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+function pageUrl() {
+  return location.href.split("#")[0];
+}
+
+function render() {
+  document.title = ASESOR.nombre + " · Parque del Sendero";
+  document.getElementById("nombre").textContent = ASESOR.nombre;
+  document.getElementById("cargo").textContent = ASESOR.cargo;
+  document.getElementById("zona").textContent = "📍 " + ASESOR.zona;
+  document.getElementById("frase").textContent = ASESOR.frase;
+  document.getElementById("mailTxt").textContent = ASESOR.email || "Sin correo";
+  document.getElementById("qrNombre").textContent = ASESOR.nombre;
+  document.getElementById("urlTxt").textContent = location.host + location.pathname;
+
+  const av = document.getElementById("avatar");
+  if (ASESOR.foto) {
+    av.style.backgroundImage = "url(" + ASESOR.foto + ")";
+    av.textContent = "";
+  } else {
+    av.textContent = initials(ASESOR.nombre);
+  }
+
+  document.getElementById("btnWa").onclick = () => {
+    location.href = waLink(ASESOR.telefono, ASESOR.mensajeWaDefault);
+  };
+  document.getElementById("btnCall").onclick = () => {
+    location.href = "tel:+" + String(ASESOR.telefono).replace(/\D/g, "");
+  };
+  document.getElementById("btnMail").href = ASESOR.email ? ("mailto:" + ASESOR.email) : "#";
+  document.getElementById("btnMail").onclick = (e) => {
+    if (!ASESOR.email) { e.preventDefault(); toast("Sin correo configurado"); }
+  };
+
+  const box = document.getElementById("productos");
+  box.innerHTML = (ASESOR.productos || []).map(p => {
+    return `<button class="prod" type="button" data-id="${p.id}">
+      <span class="ico">${p.icono || "•"}</span>
+      <span class="txt"><strong>${p.titulo}</strong><span>${p.sub || ""}</span></span>
+      <span class="go">→</span>
+    </button>`;
+  }).join("");
+  box.querySelectorAll(".prod").forEach(btn => {
+    btn.onclick = () => {
+      const p = (ASESOR.productos || []).find(x => x.id === btn.dataset.id);
+      if (!p) return;
+      if (p.tipo === "url" && p.url) {
+        location.href = p.url;
+      } else if (p.tipo === "url" && !p.url) {
+        location.href = waLink(ASESOR.telefono, p.mensaje || ASESOR.mensajeWaDefault);
+      } else {
+        location.href = waLink(ASESOR.telefono, p.mensaje || ASESOR.mensajeWaDefault);
+      }
+    };
+  });
+}
+
+/* Guardar contacto (vCard) */
+document.getElementById("btnSave").onclick = () => {
+  const tel = String(ASESOR.telefono).replace(/\D/g, "");
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:" + ASESOR.nombre,
+    "TITLE:" + ASESOR.cargo,
+    "ORG:Parque del Sendero",
+    "TEL;TYPE=CELL:+" + tel,
+    ASESOR.email ? ("EMAIL:" + ASESOR.email) : "",
+    "URL:" + pageUrl(),
+    "NOTE:" + (ASESOR.frase || ""),
+    "END:VCARD"
+  ].filter(Boolean).join("\n");
+  const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (ASESOR.nombre || "asesor").replace(/\s+/g, "_") + ".vcf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("Contacto listo para guardar");
+};
+
+/* Compartir */
+document.getElementById("btnShare").onclick = async () => {
+  const data = { title: ASESOR.nombre, text: ASESOR.cargo, url: pageUrl() };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch (e) {}
+  try {
+    await navigator.clipboard.writeText(pageUrl());
+    toast("Enlace copiado");
+  } catch (e) {
+    toast(pageUrl());
+  }
+};
+
+/* QR */
+function openQr() {
+  document.getElementById("qrModal").classList.add("open");
+  const box = document.getElementById("qrBox");
+  const url = pageUrl();
+  // API pública de QR (sin dependencias). Si falla, muestra el link.
+  const src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=" + encodeURIComponent(url);
+  box.innerHTML = '<img alt="Código QR" src="' + src + '" width="200" height="200">';
+}
+document.getElementById("btnQr").onclick = openQr;
+document.getElementById("btnCloseQr").onclick = () => document.getElementById("qrModal").classList.remove("open");
+document.getElementById("qrModal").addEventListener("click", (e) => {
+  if (e.target.id === "qrModal") document.getElementById("qrModal").classList.remove("open");
+});
+document.getElementById("btnCopy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(pageUrl());
+    toast("Enlace copiado");
+  } catch (e) {
+    toast("No se pudo copiar");
+  }
+};
+
+document.getElementById("btnReport").onclick = (e) => {
+  e.preventDefault();
+  const msg = "Hola, quiero reportar un posible uso indebido de una página de asesor de Parque del Sendero. URL: " + pageUrl();
+  location.href = waLink(ASESOR.telefono, msg);
+};
+
+render();
+</script>
+</body>
+</html>
