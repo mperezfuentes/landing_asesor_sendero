@@ -165,11 +165,12 @@ async function init(){
     $('lead').textContent=e.message;$('panel').classList.add('hidden');
   }
 }
+function goForm(){const t=$('leadForm'),y=t.getBoundingClientRect().top+window.scrollY-14;window.scrollTo({top:Math.max(y,0),behavior:'smooth'})}
 function pick(v){
   document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('opts').classList.add('has');$('service').value=v;
-  const wasOpen=$('reveal').classList.contains('open');$('reveal').classList.add('open');
-  if(!wasOpen)setTimeout(()=>$('reveal').scrollIntoView({behavior:'smooth',block:'nearest'}),350);
+  $('reveal').classList.add('open');
+  setTimeout(goForm,120);setTimeout(goForm,780);
 }
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.v));
 $('service').onchange=e=>{const v=e.target.value;document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('opts').classList.toggle('has',!!document.querySelector('.opt.on'))};
